@@ -6,10 +6,7 @@
 docker images
 
 # Pull Docker image from Docker Hub
-docker pull stacksimplify/retail-store-sample-ui:1.0.0
-
-# Alternatively, pull from GitHub Packages (no download limits)
-docker pull ghcr.io/stacksimplify/retail-store-sample-ui:1.0.0
+docker pull dilanperera/retail-store-sample-ui:1.0.0
 
 # List Docker images to confirm the image is pulled
 docker images
@@ -19,10 +16,7 @@ docker images
 The application in the container image is configured to expose a certain port. So, we map map that port to the port 8888 on the host computer.
 ```
 # Run Docker Container
-docker run --name myapp1 -p 8888:8080 -d stacksimplify/retail-store-sample-ui:1.0.0
-
-# Or using GitHub Packages image:
-docker run --name myapp1 -p 8888:80 -d ghcr.io/stacksimplify/retail-store-sample-ui:1.0.0
+docker run --name myapp1 -p 8888:8080 -d dilanperera/retail-store-sample-ui:1.0.0
 ```
 
 ## List running Docker containers
@@ -119,5 +113,5 @@ docker images
 docker rmi xxxxxxxxxx
 
 # Remove Docker image using Image Name and Tag
-docker rmi stacksimplify/retail-store-sample-ui:1.0.0
+docker rmi dilanperera/retail-store-sample-ui:1.0.0
 ```
