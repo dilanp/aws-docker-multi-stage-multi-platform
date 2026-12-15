@@ -1,5 +1,5 @@
 # Creating Multi-Stage and Multi-Platform Docker images.
-This project demonstrates how to use Docker to create multi-stage and multi-platform container images on a AWS EC2 instance.
+This project demonstrates how to use Docker to create multi-stage and multi-platform container images on a AWS EC2 instance. Please follow the instructions in the guide to deploy an AWS EC2 instance and install Docker on it.
 
 ## Setup an EC2 Instance.
 ### Prerequisites.
