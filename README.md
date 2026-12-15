@@ -1,5 +1,5 @@
 # Creating Multi-Stage and Multi-Platform Docker images.
-This project demonstrates how to use Docker to create multi-stage and multi-platform container images on a AWS EC2 instance. Please follow the instructions in the guide to deploy an AWS EC2 instance and install Docker on it.
+This project demonstrates how to use Docker to create multi-stage and multi-platform container images on a AWS EC2 instance. Please follow the instructions in the guide to deploy an AWS EC2 instance and install Docker on it. Once the EC2 instance is setup you may follow the topics in the folders.
 
 ## Setup an EC2 Instance.
 ### Prerequisites.
@@ -21,12 +21,12 @@ Keep the downloaded key pair safe.
 
 | Setting            | Value                      |
 |--------------------|----------------------------|
-| AMI                | **Amazon Linux 2023**      |
+| AMI                | **Amazon Linux 2023** (or latest)     |
 | Instance Type      | `t3.large`                 |
-| Storage            | 30 GB (default is fine)    |
-| Key Pair           | Select or create one       |
+| Storage            | 30 GB (default is also fine)    |
+| Key Pair           | Use the one created earlier       |
 | Security Group     | Allow **SSH (port 22)**  and ALL TCP or atleast (port 80, 8080, 8080)  |
-| Region             | Any (e.g., `us-east-1`)    |
+| Region             | `us-east-1` (cheap)     |
 
 ### Connect via SSH
 - Launch AWS Cloud Shell via the AWS Console.

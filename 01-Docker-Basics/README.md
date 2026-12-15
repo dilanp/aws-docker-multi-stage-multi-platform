@@ -1,4 +1,4 @@
-# Docker Basics.
+# 01 - Docker Basics.
 
 ## Pull a Docker image from a container registry
 ```
@@ -75,6 +75,9 @@ docker exec -it myapp1 curl http://localhost:8080
 ```
 
 ## Stop and start Docker containers
+You might have to add an inbound security group rule for your EC2 instance to access the running container app from the public internet.
+</br><img src="../images/add-security-group-rule.PNG" alt="Add security group rule" style="width:700px;"/></br>
+
 ```
 # Stop a running container
 docker stop myapp1
