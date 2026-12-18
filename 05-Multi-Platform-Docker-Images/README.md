@@ -141,3 +141,64 @@ docker ps
 # Access in browser
 http://<EC2-Public-IP>:8889
 ```
+
+## Create a multi-platform V2 image (Optional)
+We must upgrade the tag to version 2.0.0 first.
+```
+# UPDATED FOR VERSION 2.0.0
+export DOCKERHUB_USER="dilanperera"       # CHANGE
+export DH_REPO="retail-ui-multiarch"      # repo name under your namespace
+export TAG="2.0.0"                        # image tag
+
+# DERIVED
+export IMAGE="${DOCKERHUB_USER}/${DH_REPO}:${TAG}"
+echo $IMAGE
+
+# Login to Docker Hub (will prompt for password or PAT)
+docker login -u "${DOCKERHUB_USER}"
+```
+
+Change the homepage file content for version 2.0.0.
+```
+# Make change to file
+cd /home/ec2-user/demo-multiarch/retail-store-sample-app-1.3.0/src/ui/src/main/resources/templates
+
+# Command to Make That Change via Terminal (No Manual Editing)
+sed -i 's/Secret Shop<\/span>/Secret Shop - V2 Version<\/span>/' home.html
+
+# Verify it has Worked:
+grep 'Secret Shop' home.html
+
+```
+
+Now, we can build the version 2.0.0 multi-platform image and push it.
+```
+# Back to the Dockerfile path
+cd /home/ec2-user/demo-multiarch/retail-store-sample-app-1.3.0/src/ui
+
+# Build the multi-platform image
+DOCKER_BUILDKIT=1 docker buildx build \
+  --platform linux/amd64,linux/arm64 \
+  -t "${IMAGE}" \
+  --push .
+```
+
+Once the Docker image is pushed to the Docker Hub we can run the version 2 app. Ensure the port 8890 of the VM is opened to public traffic.
+```
+# List Docker Containers
+docker ps
+
+# Run Docker Container using new Docker Image 
+docker run --name myapp-v2-amd64 -p 8890:8080 -d ${IMAGE}
+
+# List Docker Images
+docker images
+
+# List Docker Containers
+docker ps
+
+# Access in browser
+http://<EC2-Public-IP>:8890
+```
+
+You may now cleanup/prune unused images if you wish to.
